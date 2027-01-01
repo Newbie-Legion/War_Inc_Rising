@@ -1758,7 +1758,7 @@
   .teamSecHead .cnt{ margin-left:auto; font-size:12.5px; color:#e8dcbc;
     font-weight:700; }
   /* compact seat row: colour + name + small tag; tap opens its menu */
-  .seatRow{ display:flex; align-items:center; gap:8px; min-height:40px;
+  .seatRow{ display:flex; align-items:center; gap:8px; min-height:44px;
     padding:1px 6px; border-radius:9px; cursor:pointer; }
   .seatRow:nth-child(even){ background:rgba(58,64,118,.20); }
   .seatRow:active{ background:rgba(126,50,39,.35); }
@@ -1776,6 +1776,24 @@
     padding:1px 7px; margin-left:7px; vertical-align:1px; }
   .seatName.dim{ color:#a99f83; font-weight:700; }
   .seatChev{ flex:0 0 auto; font-size:15px; color:#a99f83; }
+  /* 移除 sits at the right end of the row itself (next to the › / ⠿),
+     not buried in the difficulty sheet: one tap removes that bot /
+     guest, tapping the rest of the row still opens 難度 / 換隊.
+     36px tall pill keeps a real touch target on phones without
+     squeezing the name (which ellipsises first). */
+  .seatRemove{ flex:0 0 auto; min-width:54px; min-height:36px;
+    padding:0 12px; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:800; letter-spacing:.08em;
+    color:#ffb3a3; background:rgba(126,50,39,.38);
+    border:1px solid rgba(255,138,106,.6); border-radius:999px; }
+  .seatRemove:active{ background:rgba(160,60,45,.7); color:#ffe0d2; }
+  @media (max-width:560px){
+    .seatRow{ gap:6px; padding:1px 4px; }
+    .seatRemove{ min-width:50px; padding:0 10px; }
+    #lobbySeats .dragGrip,#lobbyWait .dragGrip{ width:34px; }
+  }
+  /* 單人觀光： no bomb to throw, so no throw button */
+  body.sightseeing #btnThrow{ display:none !important; }
   #lobbyWait{ border:1px dashed rgba(227,192,126,.55); border-radius:12px;
     padding:4px 8px 6px; background:rgba(40,30,58,.5); }
   #lobbyWait .waitHead{ display:flex; align-items:center; gap:8px;
@@ -2866,7 +2884,7 @@ document.getElementById('bootReload').addEventListener('click',function(){
     <div class="ruleRow"><span class="term">炸彈倒數</span>
       <span class="desc">新炸彈 12 秒，傳遞不重置、沒有最低保底。成功傳給別人加秒遞減：+2、+1.5、+1、+0.5，之後 +0（上限 12 秒），兩個人互丟也拖不了時間，引線一定會燒完。歸零時還拿著的人被沖天炮帶上天、扣一條命。接到炸彈有 0.6 秒僵直不能丟，先跑位！</span></div>
     <div class="ruleRow"><span class="term">鎖定投擲</span>
-      <span class="desc">投擲預設鎖定最近的對手，點任一對手可切換目標，距離圈內才能丟。炸彈是真的飛過去的：飛得快、判定大，正常丟會中；但對手抓準時機跳躍、瞬步或急轉向，就能閃掉。丟空的炸彈會落地繼續倒數，紅圈是爆炸範圍，歸零時圈內所有人一起上天——閃掉的人還要跑出紅圈。腳下只有一個炸彈圈：淡淡的金色，越接近 0 秒越深紅。</span></div>
+      <span class="desc">投擲預設鎖定最近的對手，點任一對手可切換目標。拿著炸彈時腳下會出現金色距離圈，目標走進圈內、金圈變亮就能丟。炸彈是真的飛過去的：飛得快、判定大，正常丟會中；但對手抓準時機跳躍、瞬步或急轉向，就能閃掉。丟空的炸彈會落地繼續倒數，紅圈是爆炸範圍，歸零時圈內所有人一起上天——閃掉的人還要跑出紅圈。腳下只有一個炸彈圈：淡淡的金色，越接近 0 秒越深紅。</span></div>
     <div class="ruleRow"><span class="term">破壞</span>
       <span class="desc">爆炸會波及周圍：桌椅、木箱、陶罐、石燈籠、欄杆、灌木等道具被炸碎飛散，地面炸出淺坑（走得下去也走得出來）並留下焦痕。建築與路線不變，下一局庭院恢復原狀。</span></div>
     <div class="ruleRow"><span class="term">道具</span>
@@ -2874,7 +2892,7 @@ document.getElementById('bootReload').addEventListener('click',function(){
     <div class="ruleRow"><span class="term">命數與幽靈</span>
       <span class="desc">命數在開局時設定。命用完變成煙花幽靈觀戰：活人完全看不到幽靈（名牌、影子都沒有），幽靈看得到所有人、彼此也看得到；每 9 秒可放小煙花＋鬼火標記活人、糊他一臉花瓣，活人只看到效果、看不到是誰放的（不造成傷害）。被炸飛天下降時按住跳躍鍵（手機就是同一顆跳躍鈕，鈕上會提示「按住快落」）可加速下墜、放開緩降，搖桿下推（或 S）也可以。最後存活的人獲勝。</span></div>
     <div class="ruleRow"><span class="term">分隊房間</span>
-      <span class="desc">開局先進房間排座位：模式用 −／＋ 切換，依序是個人戰、2 隊、3 隊……到 16 隊，房間預設個人戰。個人戰每個人自己一隊，新增一人就自動多一隊、少一人就少一隊；選 2 隊以上就是團體戰（2 人 2 隊也是團體戰），改隊伍數會把所有人平均重新分組。點座位可加電腦、換隊或關閉，拖曳座位右邊的 ⠿ 上下拉到別隊放開也能直接換隊，每隊都留一個待選空位。多人房間裡朋友要先按「準備好了」，所有人都準備完成房主才能開始。還沒選隊的人在「待分隊」，隨機分隊會平均分配，之後也能手動換隊，想一打多也行；空隊不影響開局，遊戲內只顯示有人的隊伍。團體戰炸彈只能傳給敵隊，同隊名字與名牌同色，隊伍全滅出局，最後存活的隊伍獲勝；個人戰人人都是敵人，活到最後的人獲勝。</span></div>
+      <span class="desc">開局先進房間排座位：模式用 −／＋ 切換，依序是個人戰、2 隊、3 隊……到 16 隊，房間預設個人戰。個人戰每個人自己一隊，新增一人就自動多一隊、少一人就少一隊；選 2 隊以上就是團體戰（2 人 2 隊也是團體戰），改隊伍數會把所有人平均重新分組。點座位可加電腦、改電腦難度、換隊或關閉；要移除電腦（房主移除朋友也一樣），直接按那一列右邊的「移除」，不用進難度選單。只剩自己 1 人時，開始按鈕會變成「單人觀光」，按下去直接進場逛地圖：沒有炸彈、結界與勝負，地圖大小選「依人數」時自動開大圖逛全院。拖曳座位右邊的 ⠿ 上下拉到別隊放開也能直接換隊，每隊都留一個待選空位。多人房間裡朋友要先按「準備好了」，所有人都準備完成房主才能開始。還沒選隊的人在「待分隊」，隨機分隊會平均分配，之後也能手動換隊，想一打多也行；空隊不影響開局，遊戲內只顯示有人的隊伍。團體戰炸彈只能傳給敵隊，同隊名字與名牌同色，隊伍全滅出局，最後存活的隊伍獲勝；個人戰人人都是敵人，活到最後的人獲勝。</span></div>
     <div class="ruleRow"><span class="term">人物碰撞</span>
       <span class="desc">人跟人是實體，不會互相穿模：跑著撞上人會把對方推開（站著擋門口真的擋得住，掩護隊友就靠這個），跳到別人頭上可以站著、被他載著走，還能從頭上再跳。拿著炸彈的人跑著撞上敵人，炸彈直接塞過去不用丟——但護身燈照樣反彈、瞬步免疫照樣閃得掉，站著貼著人不算，要真的撞上去。</span></div>
     <div class="ruleRow"><span class="term">電腦 AI</span>
@@ -2882,7 +2900,7 @@ document.getElementById('bootReload').addEventListener('click',function(){
     <div class="ruleRow"><span class="term">視野迷霧</span>
       <span class="desc">開局可開啟：只藏人，地形與道具照常看。箭頭指向最近的炸彈，越靠近越紅、木魚聲越急；拿著炸彈時箭頭改指最近的目標。</span></div>
     <div class="ruleRow"><span class="term">操作</span>
-      <span class="desc">搖桿或 WASD 移動（起步略加速、急轉會掉速揚塵），按住跳躍跳更高、輕點小跳，二段跳有光環且可空中急轉向，頭上光點亮著代表二段跳還在；有輕身燕時下落油紙傘自動撐開，跳躍鍵即時提示：按住保持滑翔、放開收傘快落，沒按住約 1.4 秒後也會收傘，二段跳用掉後再按住跳重開。拱門、廊道、水池都能進（涉水變慢、水花暴露行蹤），地圖四周是實體圍牆與崖壁，跳、滑翔、瞬步都出不去。結界依時間分階段收縮（先預告 10 秒、再緩慢縮小，跟爆炸次數無關），最後決戰正門廣場。拖曳旋轉視角，丟炸彈鍵或 F 投擲，1 / 2 使用技能（護身燈自動觸發），「喊話」或 Z X C V 喊自訂台詞（迷霧中喊話會暴露位置）。</span></div>
+      <span class="desc">搖桿或 WASD 移動（起步略加速、急轉會掉速揚塵），按住跳躍跳更高、輕點小跳，二段跳有光環且可空中急轉向，頭上光點亮著代表二段跳還在；有輕身燕時下落油紙傘自動撐開，跳躍鍵即時提示：按住保持滑翔、放開收傘快落，沒按住約 1.4 秒後也會收傘，二段跳用掉後再按住跳重開。拱門、廊道、水池都能進（涉水變慢、水花暴露行蹤），地圖四周是竹石邊界牆（小地圖青幡、中地圖紅幡、大地圖金幡），牆內地面有一條界線，跳、滑翔、瞬步都出不去；紫色霧幕才是會收縮的結界，兩者別搞混。結界依時間分階段收縮（先預告 10 秒、再緩慢縮小，跟爆炸次數無關），最後決戰正門廣場。拖曳旋轉視角，丟炸彈鍵或 F 投擲，1 / 2 使用技能（護身燈自動觸發），「喊話」或 Z X C V 喊自訂台詞（迷霧中喊話會暴露位置）。</span></div>
     <div class="backRow">
       <button type="button" class="ghostBtn" id="btnHowtoBack">返回設定</button>
     </div>
@@ -9333,74 +9351,118 @@ var MAP_ZONES={
      1.3) with stone body + gold-trim cap + tall lantern posts, so
      the map edge reads as a boundary, not as a low wall with
      playable-looking ground beyond it. */
-  function fencePerimeter(cx,cz,hx,hz){
-    /* PHYSICAL boundary wall: 3.4-high stone wall + tiled cap + gold
-       trim + posts, standing exactly on the collision bound (inner
-       face at bound+.17, character clamp at bound-.3 = body radius).
-       Nobody falls or glides out of the map anywhere: jump/glide
-       meets this wall face and slides back inside. Segmented into
-       <=12 chunks so occlusion fade can fade the piece between the
-       camera and a player hugging the boundary. */
+  function fencePerimeter(cx,cz,hx,hz,accent){
+    /* PHYSICAL map-size boundary: stone base + bamboo panel wall
+       (竹石牆) with corner towers and a pale ground threshold strip
+       inside. Deliberately opaque, warm and architectural — nothing
+       like the purple mist curtain of the shrinking 結界 barrier, so
+       the two boundaries never read as the same thing. Standing
+       exactly on the collision bound (every inner face stays outside
+       BOUND, character clamp at bound-.3 = body radius): jump/glide/
+       dash meets this wall face and slides back inside. Segmented
+       into <=12 chunks so occlusion fade can fade the piece between
+       the camera and a player hugging the boundary. Accent banners
+       differ per map size (small teal / medium vermillion / large
+       gold) so the wall itself tells you which arena you are in. */
     var g=new THREE.Group(); model.add(g);
-    var fenceM=mat(0x4a4f6e,.95);
-    function run(x0,z0,x1,z1,idx){
+    var accentM=jitterMat(accent,.92,cx,cz,335,.12);
+    function run(x0,z0,x1,z1,idx,sIn){
       var len=Math.hypot(x1-x0,z1-z0), ang=Math.atan2(x1-x0,z1-z0);
       var rg=new THREE.Group();
       rg.position.set((x0+x1)/2,0,(z0+z1)/2); rg.rotation.y=ang; g.add(rg);
       var nSeg=Math.max(1,Math.ceil(len/12)), segLen=len/nSeg;
       for(var sg=0;sg<nSeg;sg++){
         var zz0=-len/2+segLen*(sg+.5);
-        box(rg,.5,3.4,segLen-.04,
-          jitterMat(0x4a4f6e,.95,zz0+cx,cz+idx*7,331,.18),0,1.7,zz0);
-        /* stone pier between segments */
-        if(sg>0)
-          box(rg,.78,3.62,.7,jitterMat(0x5b6178,.85,zz0,cz,332,.18),
-            0,1.81,zz0-segLen/2).castShadow=false;
-        /* cap height staggered by orientation: corner overlaps of
-           the N/S and E/W caps must not be coplanar (z-fighting) */
-        box(rg,.72,.22,segLen-.04,M.roofPlain,0,3.51+(idx%2)*.05,zz0);
-        box(rg,.76,.08,segLen-.04,M.gold,0,3.33+(idx%2)*.05,zz0);
-        var fcop=cyl(rg,.15,.15,segLen-.04,9,M.ridge,
-          0,3.66+(idx%2)*.05,zz0);
-        fcop.rotation.x=Math.PI/2; fcop.castShadow=false;
-        /* face rails both sides (the old pair sat embedded inside
-           the wall thickness and never showed) + mid band + stone
-           battens, so the boundary wall is segmented, not a ribbon */
-        [1,-1].forEach(function(sd){
-          box(rg,.08,.16,segLen-.04,M.wood,sd*.29,2.2,zz0)
-            .castShadow=false;
-          box(rg,.08,.16,segLen-.04,M.woodDark,sd*.29,.7,zz0)
-            .castShadow=false;
-        });
-        box(rg,.58,.18,segLen-.04,
-          jitterMat(0x5b6178,.82,zz0,cz+idx,333,.16),0,1.45,zz0)
-          .castShadow=false;
-        var bn=Math.max(1,Math.floor(segLen/3.4));
+        /* stone base + ledge */
+        box(rg,.68,1.15,segLen-.04,
+          jitterMat(0x565e78,.8,zz0+cx,cz+idx*7,331,.16),
+          0,.575,zz0);
+        box(rg,.82,.16,segLen-.04,
+          jitterMat(0x6e7692,.68,zz0,cz,332,.14),
+          0,1.23,zz0).castShadow=false;
+        /* bamboo panel: culm texture tiled so culms stay ~.45 wide
+           however long the segment is */
+        var panel=box(rg,.46,2.4,segLen-.04,
+          jitterMat(0xdce8c2,.88,zz0+cz,cx+idx*3,336,.14,aiBambooTex),
+          0,2.51,zz0);
+        var puv=panel.geometry.attributes.uv;
+        for(var ui=0;ui<puv.count;ui++)
+          puv.setXY(ui,puv.getX(ui)*segLen/2.4,puv.getY(ui));
+        puv.needsUpdate=true;
+        /* vertical culm battens + two dark lashing rails */
+        var bn=Math.max(1,Math.floor(segLen/2.2));
         for(var bbi2=1;bbi2<=bn;bbi2++){
           var bbz=zz0-segLen/2+segLen*bbi2/(bn+1);
-          box(rg,.62,3.4,.3,jitterMat(0x5b6178,.85,bbz,cz,334,.18),
-            0,1.7,bbz).castShadow=false;
+          box(rg,.56,2.4,.24,
+            jitterMat(0x7d9a58,.88,bbz,cz,334,.18,aiBambooTex),
+            0,2.51,bbz).castShadow=false;
         }
+        [1.78,3.24].forEach(function(ry){
+          box(rg,.6,.13,segLen-.04,M.woodDark,0,ry,zz0)
+            .castShadow=false;
+        });
+        /* gold band + dark top rail + tiled cap (cap height
+           staggered by orientation: corner overlaps of the N/S and
+           E/W caps must not be coplanar — z-fighting) */
+        box(rg,.54,.08,segLen-.04,M.gold,0,3.64,zz0).castShadow=false;
+        box(rg,.6,.18,segLen-.04,M.woodDark,0,3.8,zz0).castShadow=false;
+        box(rg,.86,.2,segLen-.04,M.roofPlain,0,3.99+(idx%2)*.05,zz0);
+        var fcop=cyl(rg,.16,.16,segLen-.04,9,M.ridge,
+          0,4.18+(idx%2)*.05,zz0);
+        fcop.rotation.x=Math.PI/2; fcop.castShadow=false;
+        /* pale threshold strip + dark edge line on the ground just
+           inside the wall: the boundary reads before you reach it */
+        box(rg,1.0,.06,segLen-.04,
+          jitterMat(0xcbb98f,.95,zz0,cx,337,.14),
+          sIn*.72,.03,zz0).castShadow=false;
+        box(rg,.12,.07,segLen-.04,
+          jitterMat(0x454b63,.85,zz0,cz,338,.14),
+          sIn*1.16,.035,zz0).castShadow=false;
       }
       var n=Math.max(2,Math.round(len/3.4));
       for(var i=0;i<=n;i++){
         var zz=-len/2+len*i/n;
-        cyl(rg,.14,.17,4.15,7,M.woodDark,0,2.07,zz).castShadow=false;
-        if(i%6===0) lantern(rg,0,4.35,zz,.8,4.8,1);
+        cyl(rg,.15,.18,4.55,7,M.woodDark,0,2.27,zz).castShadow=false;
+        box(rg,.36,.12,.36,M.roofPlain,0,4.6,zz).castShadow=false;
+        if(i%4===0) lantern(rg,0,4.92,zz,.85,5.4,1);
+        if(i%4===2){
+          /* accent banner on the inner face */
+          box(rg,.1,.08,.72,M.woodDark,sIn*.30,3.44,zz)
+            .castShadow=false;
+          box(rg,.07,1.5,.55,accentM,sIn*.30,2.62,zz)
+            .castShadow=false;
+          box(rg,.08,.09,.57,M.gold,sIn*.30,1.9,zz)
+            .castShadow=false;
+        }
       }
     }
     var fx=hx+.42, fz=hz+.42;
-    run(cx-fx,cz-fz,cx+fx,cz-fz,0); run(cx-fx,cz+fz,cx+fx,cz+fz,0);
-    run(cx-fx,cz-fz,cx-fx,cz+fz,1); run(cx+fx,cz-fz,cx+fx,cz+fz,1);
+    /* corner towers first so their lanterns win the spacing filter */
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(cn){
+      var tx=cx+cn[0]*(fx+.18), tz=cz+cn[1]*(fz+.18);
+      box(g,1.15,4.3,1.15,
+        jitterMat(0xa8b0c4,.8,tx,tz,339,.14,aiStoneTex),tx,2.15,tz);
+      box(g,1.32,.18,1.32,
+        jitterMat(0xc4cbdc,.68,tx,tz,340,.12,aiStoneTex),tx,4.39,tz)
+        .castShadow=false;
+      var cap=cone(g,1.02,.85,4,M.roofPlain,tx,4.9,tz);
+      cap.rotation.y=Math.PI/4;
+      blobLow(g,.17,M.gold,tx,5.42,tz,.9);
+      box(g,.08,.08,1.05,M.woodDark,tx-cn[0]*.42,4.45,tz-cn[1]*.42,
+        Math.atan2(-cn[0],-cn[1])).castShadow=false;
+      lantern(g,tx-cn[0]*.88,4.02,tz-cn[1]*.88,.9,4.5,1);
+    });
+    run(cx-fx,cz-fz,cx+fx,cz-fz,0,-1); run(cx-fx,cz+fz,cx+fx,cz+fz,0,1);
+    run(cx-fx,cz-fz,cx-fx,cz+fz,1,1); run(cx+fx,cz-fz,cx+fx,cz+fz,1,-1);
     g.visible=false;
     return g;
   }
   coreFenceGroup=fencePerimeter(MAP_BOUNDS.small.cx,MAP_BOUNDS.small.cz,
-    MAP_BOUNDS.small.x,MAP_BOUNDS.small.z);
+    MAP_BOUNDS.small.x,MAP_BOUNDS.small.z,0x2e8b74);
   mapFenceGroups.medium=fencePerimeter(MAP_BOUNDS.medium.cx,
-    MAP_BOUNDS.medium.cz,MAP_BOUNDS.medium.x,MAP_BOUNDS.medium.z);
+    MAP_BOUNDS.medium.cz,MAP_BOUNDS.medium.x,MAP_BOUNDS.medium.z,0xa83226);
   mapFenceGroups.large=fencePerimeter(MAP_BOUNDS.large.cx,
-    MAP_BOUNDS.large.cz,MAP_BOUNDS.large.x,MAP_BOUNDS.large.z);
+    MAP_BOUNDS.large.cz,MAP_BOUNDS.large.x,MAP_BOUNDS.large.z,0xc9a15a);
 
   /* (foreground occluder maples removed in plan A — open sightlines) */
   foregroundGroup=new THREE.Group(); model.add(foregroundGroup);
@@ -10896,6 +10958,7 @@ document.getElementById('btnExport').addEventListener('click',function(){
 
 /* ================= 墨雨庭院 · 炸彈傳遞 ================= */
 var playMode=false, settingsOpen=true, matchOver=false, matchStarted=false;
+var sightseeing=false;   /* 單人觀光： 1 人進場逛地圖，無炸彈無勝負 */
 controls.enabled=false;
 
 /* ---------- persistence: system settings, player profile, match setup ----------
@@ -11227,12 +11290,14 @@ function lobbyState(){
     ?lobby.entries.filter(function(e){
        return e.kind==='human'&&!e.ready; }).length:0;
   var block=null;
-  if(occ<2) block='至少需要 2 人';
+  if(occ<1) block='至少需要 1 人';
   else if(wait>0) block='還有 '+wait+' 人未選隊';
   else if(unready>0) block='等 '+unready+' 人準備';
-  /* empty teams are fine: they simply do not appear in the match */
+  /* exactly 1 person seated = 單人觀光： startable, just no match.
+     Empty teams are fine: they simply do not appear in the match. */
   return {occ:occ,wait:wait,unready:unready,counts:counts,
-    occupiedTeams:occupiedTeams,canStart:!block,block:block};
+    occupiedTeams:occupiedTeams,canStart:!block,block:block,
+    sightseeing:occ===1&&wait===0&&unready===0};
 }
 function firstOpenSlot(team){
   for(var i=0;i<lobby.entries.length;i++){
@@ -15977,10 +16042,42 @@ var starPreviewDisc=new THREE.Mesh(
     opacity:.13,depthWrite:false,side:THREE.DoubleSide}));
 starPreviewDisc.rotation.x=-Math.PI/2; starPreviewDisc.renderOrder=3;
 starPreviewDisc.visible=false; scene.add(starPreviewDisc);
-var rangeRing=new THREE.Mesh(new THREE.TorusGeometry(1,.012,6,72),
-  new THREE.MeshBasicMaterial({color:0xffb37a,transparent:true,opacity:.4,depthWrite:false}));
-rangeRing.rotation.x=Math.PI/2; rangeRing.renderOrder=3; rangeRing.visible=false;
+/* throw range ring: the gold circle around the holder IS the throw
+   distance — a target inside it can be thrown at. Built to be read
+   at a glance by a new player (thick bright core + soft halo +
+   faint fill + inward ticks slowly turning) without painting over
+   the courtyard: gold only, no glow curtain, and it brightens when
+   the locked target is actually in range so the circle teaches
+   itself. Gold = your range, red = lock/blast, purple = barrier. */
+var rangeRing=new THREE.Group(); rangeRing.visible=false;
 scene.add(rangeRing);
+var rangeDisc=new THREE.Mesh(new THREE.CircleGeometry(1,64),
+  new THREE.MeshBasicMaterial({color:0xffb37a,transparent:true,
+    opacity:.05,depthWrite:false,side:THREE.DoubleSide}));
+rangeDisc.rotation.x=-Math.PI/2; rangeDisc.renderOrder=2;
+rangeRing.add(rangeDisc);
+var rangeHalo=new THREE.Mesh(new THREE.RingGeometry(.955,1.045,72),
+  new THREE.MeshBasicMaterial({color:0xffb37a,transparent:true,
+    opacity:.14,depthWrite:false,side:THREE.DoubleSide}));
+rangeHalo.rotation.x=-Math.PI/2; rangeHalo.position.y=.012;
+rangeHalo.renderOrder=3; rangeRing.add(rangeHalo);
+var rangeCore=new THREE.Mesh(new THREE.TorusGeometry(1,.03,8,96),
+  new THREE.MeshBasicMaterial({color:0xffc978,transparent:true,
+    opacity:.55,depthWrite:false}));
+rangeCore.rotation.x=Math.PI/2; rangeCore.position.y=.02;
+rangeCore.renderOrder=4; rangeRing.add(rangeCore);
+var rangeTicks=new THREE.Group(); rangeRing.add(rangeTicks);
+var rangeTickMat=new THREE.MeshBasicMaterial({color:0xffd9a0,
+  transparent:true,opacity:.65,depthWrite:false});
+for(var rti=0;rti<12;rti++){
+  var rangeTick=new THREE.Mesh(new THREE.BoxGeometry(.016,.012,.085),
+    rangeTickMat);
+  var rangeTa=rti/12*Math.PI*2;
+  rangeTick.position.set(Math.cos(rangeTa)*.925,.025,
+    Math.sin(rangeTa)*.925);
+  rangeTick.rotation.y=Math.PI/2-rangeTa; /* long axis at the holder */
+  rangeTick.renderOrder=4; rangeTicks.add(rangeTick);
+}
 var arrowGroup=new THREE.Group(); scene.add(arrowGroup);
 var arrowCone=new THREE.Mesh(new THREE.ConeGeometry(.3,.85,10),
   new THREE.MeshBasicMaterial({color:0xff5347,depthWrite:false,transparent:true,opacity:.95}));
@@ -17684,10 +17781,19 @@ function updateArrowAndLock(dt,t,now){
   rangeRing.visible=(!!myBomb||now<rangePulseUntil)&&!matchOver;
   if(myBomb||now<rangePulseUntil){
     var r=throwRangeOf(player);
-    rangeRing.scale.set(r,r,1);
+    var ringReady=!!(myBomb&&lockTarget&&playerLock.charge>=1&&
+      lockDist<=range);
+    rangeRing.scale.set(r,1,r);
     rangeRing.position.set(player.pos.x,
-      groundHeightAt(player.pos.x,player.pos.z)+.06,player.pos.z);
-    rangeRing.material.opacity=.16+player.buffs.throw*.09+Math.sin(t*4)*.05;
+      groundHeightAt(player.pos.x,player.pos.z)+.07,player.pos.z);
+    rangeTicks.rotation.y=t*.25;
+    var ringPulse=.06*Math.sin(t*4);
+    rangeCore.material.opacity=(ringReady?.78:.52)+
+      player.buffs.throw*.06+ringPulse;
+    rangeCore.material.color.setHex(ringReady?0xffe08a:0xffc978);
+    rangeHalo.material.opacity=(ringReady?.22:.13)+ringPulse*.5;
+    rangeDisc.material.opacity=ringReady?.085:.05;
+    rangeTickMat.opacity=ringReady?.9:.6;
   }
   /* throw button state + fuse ring */
   var targetInRange=lockTarget&&playerLock.charge>=1&&lockDist<=range;
@@ -20573,6 +20679,10 @@ function startMatch(silent){
     return (a.kind==='player'?0:1)-(b.kind==='player'?0:1);
   });
   var total=seats.length;
+  /* 單人觀光： alone in the room you can still start — walk the
+     courtyard with no bombs, no barrier, no win/lose. */
+  sightseeing=total===1;
+  document.body.classList.toggle('sightseeing',sightseeing);
   room={mode:matchMode,
     teamCount:teamMode()?lobby.teamCount:total,
     seats:seats,teams:[]};
@@ -20583,7 +20693,11 @@ function startMatch(silent){
       if(room.teams[seat.team]) room.teams[seat.team].members.push(idx);
     });
   }
-  applyMapSize(effectiveMapSize(total));
+  /* touring defaults to the whole courtyard (auto map size would
+     shrink to 小圖 for 1 person); an explicit size setting wins */
+  applyMapSize(sightseeing&&SETTINGS.mapSize==='auto'
+    ?'large':effectiveMapSize(total));
+  if(sightseeing) barrier.enabled=false;   /* no 結界 while touring */
   playerLock.target=null; playerLock.charge=0; playerLock.occludedT=0;
   for(var i=0;i<total;i++){
     var ch=makeCharacter(i,seats[i].team,seats[i]);
@@ -20596,9 +20710,10 @@ function startMatch(silent){
     ||participants[0];
   player.facing.set(.85,-.52).normalize();
   setDir(player,'back');
-  matchPhase='loot'; lootT=LOOT_SECONDS; matchClock=0;
+  matchPhase=sightseeing?'tour':'loot';
+  lootT=LOOT_SECONDS; matchClock=0;
   skyDrops=[]; skyLordY=26; skyLord.visible=false;
-  createBombs();
+  if(!sightseeing) createBombs();
   /* field count follows the dynamic target from the first second:
      no spawning fully loaded */
   var initialItems=itemCap();
@@ -20613,9 +20728,11 @@ function startMatch(silent){
   toggleScoreboard(false);
   phaseNum.textContent=LOOT_SECONDS;
   phaseHud.classList.remove('urgent');
-  phaseHud.classList.add('show');
+  phaseHud.classList.toggle('show',!sightseeing);
   cdEl.classList.remove('show');
-  if(!silent){
+  if(!silent&&sightseeing){
+    showToast('單人觀光 · '+({small:'小圖',medium:'中圖',large:'大圖'}[currentMapSize])+'，沒有炸彈與勝負，慢慢逛；想離開按右上暫停');
+  }else if(!silent){
     lordLine('loot');
     showToast('社主大人丟彈倒數 '+LOOT_SECONDS+' 秒 · '+total+' 人 · '+SETTINGS.lives+' 條命 · '+({small:'小圖',medium:'中圖',large:'大圖'}[currentMapSize])+(barrier.enabled?' · 結界開':'')+(teamMode()?' · 你是'+teamDef(player.team).name+'，炸彈只能丟敵隊':''));
   }
@@ -20667,6 +20784,13 @@ function seatRowHtml(e,idx,botNames){
     if(e.team==null) tag+=' · 未選隊';
     html+='<span class="seatName">'+escHtml(lobbyEntryName(e,idx,botNames))+
       '<span class="'+tagCls+'">'+tag+'</span></span>';
+    /* 移除 lives on the row, right after the name/tag and before the
+       › / ⠿ at the far right — never inside the difficulty sheet.
+       Host/solo only, and never on your own seat. */
+    if(NET.role!=='client'&&(e.kind==='bot'||e.kind==='human'))
+      html+='<button type="button" class="seatRemove" data-remove="'+idx+
+        '" aria-label="移除'+escHtml(lobbyEntryName(e,idx,botNames))+
+        '">移除</button>';
   }
   /* draggable rows get a grip: pull it up/down, the row floats with
      your finger, drop it on another team (or 待分隊) to move */
@@ -20737,7 +20861,7 @@ function renderLobby(){
   });
   var startBtn=document.getElementById('btnStart');
   startBtn.disabled=!st.canStart;
-  startBtn.textContent=st.canStart?'開始對局':st.block;
+  startBtn.textContent=st.canStart?(st.sightseeing?'單人觀光':'開始對局'):st.block;
   document.getElementById('btnAutoStart').hidden=
     !(st.wait>0&&st.occ>=2&&st.unready===0);
   var hint=document.getElementById('lobbyDragHint');
@@ -20779,7 +20903,7 @@ function openSeatSheet(idx){
       ['easy','normal','hard'].map(function(d){
         return '<button type="button" data-seat="diff:'+d+'"'+
           (e.diff===d?' class="on"':'')+'>'+DIFF[d].label+'</button>';
-      }).join('')+'</div><p class="sheetLab">座位</p>';
+      }).join('')+'</div>'+(lobby.personal?'':'<p class="sheetLab">座位</p>');
   }
   html+='<div class="sheetBtns">';
   if(e.kind==='open'||e.kind==='closed')
@@ -20789,8 +20913,6 @@ function openSeatSheet(idx){
   if(entryOccupied(e)&&!lobby.personal)
     html+='<button type="button" data-seat="move">'+
       (e.team==null?'選隊':'換隊')+'</button>';
-  if(e.kind==='bot')
-    html+='<button type="button" data-seat="remove">移除電腦</button>';
   if(!lobby.personal&&(e.kind==='open'||e.kind==='bot'))
     html+='<button type="button" data-seat="close">關閉座位</button>';
   html+='</div>';
@@ -20807,7 +20929,7 @@ function openSeatSheet(idx){
         e.kind='bot'; e.diff=SETTINGS.difficulty;
         delete e.name; delete e.id; delete e.appearance;
         delete e.ready;
-      }else if(v==='remove'||v==='close'){
+      }else if(v==='close'){
         if(e.team==null&&e.kind==='bot') lobby.entries.splice(idx,1);
         else{
           e.kind=v==='close'?'closed':'open';
@@ -20868,10 +20990,40 @@ function canDragEntry(e){
   return !!(e&&entryOccupied(e)&&lobby&&!lobby.personal&&
     (NET.role!=='client'||e.id===NET.myId));
 }
+/* one-tap remove from the row's own 移除 button: bots leave their
+   seat open (or vanish from 待分隊); a guest is told and disconnected
+   through the same cleanup as a voluntary leave. */
+function removeSeatEntry(idx){
+  ensureLobby();
+  var e=lobby.entries[idx];
+  if(!e||NET.role==='client') return;
+  var nm=lobbyEntryName(e,idx,lobbyBotNames());
+  if(e.kind==='human'){
+    var conn=NET.conns[e.id];
+    if(conn) netSend(conn,{t:'end',msg:'你被房主移出房間了'});
+    if(conn) setTimeout(function(){ try{ conn.close(); }catch(err){} },400);
+    netHostClientGone(e.id,conn);
+  }else if(e.kind==='bot'){
+    if(e.team==null) lobby.entries.splice(idx,1);
+    else{
+      e.kind='open'; delete e.name; delete e.id;
+      delete e.appearance; delete e.ready;
+    }
+  }else return;
+  closeLobbySheet();
+  SFX.ui(); saveLobby(); renderLobby();
+  showToast('已移除 '+nm);
+}
 var seatDrag=null, suppressSeatClickUntil=0;
 function bindLobbyEvents(){
   function onClick(ev){
     if(Date.now()<suppressSeatClickUntil) return;
+    var rm=ev.target.closest?ev.target.closest('[data-remove]'):null;
+    if(rm){
+      initAudio();
+      removeSeatEntry(Number(rm.getAttribute('data-remove')));
+      return;
+    }
     var row=ev.target.closest?ev.target.closest('[data-row]'):null;
     if(!row) return;
     initAudio(); SFX.ui();
@@ -20994,6 +21146,7 @@ function bindLobbyEvents(){
   function onDragDown(ev){
     if(seatDrag) return;
     if(ev.button!=null&&ev.button!==0) return;
+    if(ev.target.closest&&ev.target.closest('[data-remove]')) return;
     var row=ev.target.closest?ev.target.closest('[data-row]'):null;
     if(!row) return;
     ensureLobby();
@@ -21183,6 +21336,8 @@ function openPause(){
   if(NET.role==='host') netBroadcast({t:'paused',v:true});
   settingsOpen=true;
   pauseStartedAt=performance.now();
+  document.getElementById('btnPauseQuit').textContent=
+    sightseeing?'回到房間':'退出遊戲';
   pauseEl.classList.add('show');
   toggleScoreboard(false);
 }
@@ -21251,6 +21406,11 @@ document.getElementById('btnPauseRestart').addEventListener('click',function(){
 document.getElementById('btnPauseQuit').addEventListener('click',function(){
   uiClick();
   pauseStartedAt=0;
+  pauseEl.classList.remove('show');
+  if(sightseeing){
+    if(NET.role==='host'){ netHostReturnLobby(); return; }
+    if(!NET.role){ openSettings(); return; }
+  }
   if(NET.role){ netLeave('已離開房間'); return; }
   showScreen('menu');
 });
